@@ -40,7 +40,7 @@ async def buffer_message(chat_id: str, message: str):
 async def handle_debounce(chat_id: str):
     try:
         log(f'Iniciado debounce para {chat_id}')
-        await asyncio.sleep(DEBOUNCE_SECONDS)
+        await asyncio.sleep(float(DEBOUNCE_SECONDS))
 
         buffer_key = f'{chat_id}{BUFFER_KEY_SUFIX}'
         messages = await redis_client.lrange(buffer_key, 0, -1)
