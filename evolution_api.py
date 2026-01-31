@@ -6,6 +6,7 @@ from config import (
     EVOLUTION_AUTHENTICATION_API_KEY,
 )
 
+
 def send_whastapp_message(number, text):
     url = f'{EVOLUTION_API_URL}/message/sendText/{EVOLUTION_INSTANCE_NAME}'
     headers = {

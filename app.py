@@ -5,6 +5,7 @@ from evolution_api import send_whastapp_message
 
 app = FastAPI()
 
+
 @app.post('/webhook')
 async def webhook(request: Request):
     payload = await request.json()
@@ -14,7 +15,6 @@ async def webhook(request: Request):
     message = data.get('message').get('conversation')
     key = data.get('key', {})
     from_me = key.get('fromMe')
-
 
     if chat_id and message and not '@g.us' in chat_id and not from_me:
         send_whastapp_message(
