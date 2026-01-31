@@ -9,7 +9,7 @@ from config import (
 contextualize_prompt = ChatPromptTemplate.from_messages([
     ('system', AI_CONTEXTUALIZE_PROMPT),
     MessagesPlaceholder('chat_history'),
-    ('human', f'{input}'),
+    ('human', '{input}'),
 ])
 
 qa_prompt = ChatPromptTemplate.from_messages([
