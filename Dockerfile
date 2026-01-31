@@ -2,6 +2,7 @@ FROM python:3.13
 
 WORKDIR /app
 
+
 COPY requirements.txt .
 RUN apt update
 RUN pip install --upgrade pip
