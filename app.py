@@ -15,8 +15,6 @@ async def webhook(request: Request):
     key = data.get('key', {})
     from_me = key.get('fromMe')
 
-#    if from_me:
-#        return {'status': 'ignored_from_me'}
 
     if chat_id and message and not '@g.us' in chat_id and not from_me:
         send_whastapp_message(
