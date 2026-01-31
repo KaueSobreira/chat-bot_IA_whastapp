@@ -13,7 +13,7 @@ contextualize_prompt = ChatPromptTemplate.from_messages([
 ])
 
 qa_prompt = ChatPromptTemplate.from_messages([
-    ('system', AI_SYSTEM_PROMPT),
+    ('system', AI_SYSTEM_PROMPT + '\n\nContexto:\n{context}'),
     MessagesPlaceholder('chat_history'),
     ('human', '{input}'),
 ])
